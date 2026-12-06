@@ -1,35 +1,156 @@
 
-// Get HTML elements
-const responseMessage = document.getElementById('responseMessage');
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
-const helloButton = document.getElementById('helloButton');
-const aboutButton = document.getElementById('aboutButton');
-const timeButton = document.getElementById('timeButton');
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-// Function to display response
+import {
+  getAuth,
+  signInAnonymously
+} from
+"https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// CONNECT FIREBASE
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// WEBSITE ELEMENTS
+const responseMessage =
+  document.getElementById("responseMessage");
+
 function showResponse(message) {
+  if (responseMessage) {
     responseMessage.textContent = message;
+  }
 }
 
-// Operation 1: Say Hello
-helloButton.addEventListener('click', function () {
-    showResponse(
-        'Hello! 👋 Welcome to my first website. JavaScript is working!'
-    );
-});
+// OPERATION 1: HELLO
+document.getElementById("helloButton")
+  ?.addEventListener("click", () => {
+    showResponse("Hello! Welcome to my website!");
+  });
 
-// Operation 2: About This Website
-aboutButton.addEventListener('click', function () {
+// OPERATION 2: ABOUT WEBSITE
+document.getElementById("aboutButton")
+  ?.addEventListener("click", () => {
     showResponse(
-        'This is a simple website built using HTML, CSS and JavaScript. Firebase can be connected later!'
+      "This website uses HTML, CSS, JavaScript and Firebase."
     );
-});
+  });
 
-// Operation 3: Show Current Time
-timeButton.addEventListener('click', function () {
-    const now = new Date();
-
+// OPERATION 3: CURRENT TIME
+document.getElementById("timeButton")
+  ?.addEventListener("click", () => {
     showResponse(
-        'Current Date and Time: ' + now.toLocaleString()
+      "Current time: " + new Date().toLocaleString()
     );
-});
+  });
+
+// FIREBASE AUTHENTICATION
+const authReady = signInAnonymously(auth)
+  .then(() => {
+    showResponse("Firebase connected successfully!");
+    console.log("Firebase connected!");
+  })
+  .catch((error) => {
+    console.error("Authentication error:", error);
+    showResponse("Firebase authentication failed.");
+    throw error;
+  });
+
+// OPERATION 4: SAVE MESSAGE
+document.getElementById("saveButton")
+  ?.addEventListener("click", async () => {
+
+    const input =
+      document.getElementById("messageInput");
+
+    const message = input.value.trim();
+
+    if (!message) {
+      alert("Please enter a message!");
+      return;
+    }
+
+    if (message.length > 500) {
+      alert("Message must be 500 characters or less.");
+      return;
+    }
+
+    try {
+      await authReady;
+
+      await addDoc(collection(db, "messages"), {
+        text: message,
+        userId: auth.currentUser.uid,
+        createdAt: serverTimestamp()
+      });
+
+      alert("Message saved successfully!");
+      input.value = "";
+
+    } catch (error) {
+      console.error(error);
+      alert("Unable to save message.");
+    }
+  });
+
+// OPERATION 5: LOAD MESSAGES
+document.getElementById("loadButton")
+  ?.addEventListener("click", async () => {
+
+    const messageList =
+      document.getElementById("messageList");
+
+    messageList.textContent = "Loading messages...";
+
+    try {
+      await authReady;
+
+      const messagesQuery = query(
+        collection(db, "messages"),
+        orderBy("createdAt", "desc")
+      );
+
+      const snapshot = await getDocs(messagesQuery);
+
+      messageList.replaceChildren();
+
+      if (snapshot.empty) {
+        messageList.textContent = "No messages found.";
+        return;
+      }
+
+      snapshot.forEach((document) => {
+        const item = document.createElement("p");
+
+        item.textContent = document.data().text;
+
+        messageList.appendChild(item);
+      });
+
+    } catch (error) {
+      console.error(error);
+      messageList.textContent = "Unable to load messages.";
+    }
+  });
