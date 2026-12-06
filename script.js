@@ -21,12 +21,12 @@ import {
 
 // FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDhMLgMJk9TBzSXddfbsL-5jfdL-wpfFco",
+  authDomain: "fir-db3cf.firebaseapp.com",
+  projectId: "fir-db3cf",
+  storageBucket: "fir-db3cf.firebasestorage.app",
+  messagingSenderId: "814554997919",
+  appId: "1:814554997919:web:7d2b32753d8897aaf92eaa"
 };
 
 // CONNECT FIREBASE
