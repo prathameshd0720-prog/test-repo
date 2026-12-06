@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple frontend demo website, ready for Firebase integration." />
+  <title>My Demo Website</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <nav class="navbar">
+      <a class="brand" href="#home" aria-label="My Demo home">
+        <span class="brand-mark">M</span>
+        <span>My Demo</span>
+      </a>
+      <span class="nav-label">Frontend Demo</span>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="eyebrow"><span class="status-dot"></span> YOUR FIRST WEB PROJECT</div>
+      <h1>Simple website.<br /><span>Big possibilities.</span></h1>
+      <p class="hero-copy">
+        Welcome to my demo website. Try the buttons below to see simple JavaScript
+        interactions. You can connect Firebase later to store real data.
+      </p>
+
+      <section class="demo-card" aria-labelledby="actions-heading">
+        <div class="card-heading">
+          <div>
+            <p class="section-kicker">INTERACTIVE DEMO</p>
+            <h2 id="actions-heading">Try an operation</h2>
+          </div>
+          <span class="demo-tag">3 actions</span>
+        </div>
+
+        <div class="actions">
+          <button class="action-button primary" id="helloButton" type="button">
+            <span class="button-icon" aria-hidden="true">✦</span>
+            Say Hello
+          </button>
+          <button class="action-button" id="aboutButton" type="button">
+            <span class="button-icon" aria-hidden="true">ⓘ</span>
+            About This Site
+          </button>
+          <button class="action-button" id="timeButton" type="button">
+            <span class="button-icon" aria-hidden="true">◷</span>
+            Show Current Time
+          </button>
+        </div>
+
+        <div class="response-box" role="status" aria-live="polite" aria-atomic="true">
+          <div class="response-topline">
+            <span class="response-indicator"></span>
+            <span>RESPONSE</span>
+          </div>
+          <p id="responseMessage">Your response will appear here. Select any operation to get started.</p>
+        </div>
+      </section>
+
+      <div class="tech-note">
+        <span class="note-icon" aria-hidden="true">⌘</span>
+        <p><strong>Firebase-ready:</strong> This is a static frontend. Add your Firebase configuration and database code when you are ready.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Built for learning and experimenting</span>
+      <span>HTML · CSS · JavaScript</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
